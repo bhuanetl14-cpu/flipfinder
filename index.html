@@ -31,6 +31,72 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114;borde
 nav button{flex:1;background:none;border:0;color:#999;font-size:12px}
 nav span{display:block;font-size:22px;height:27px}
 nav button.on{color:#fff;font-weight:700;text-decoration:underline #b6f67a 3px;text-underline-offset:7px}
+button{transition:transform .15s ease,filter .15s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.93);filter:brightness(1.25)}
+.page.on{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.price{font-size:13px;color:#b4b4bf}.price span{display:flex;align-items:center;background:#1d1d22;border-radius:12px;padding-left:12px;margin:6px 0;font-size:24px;color:#b6f67a}
+.price input{background:none;border:0;margin:0;font-size:28px;font-weight:800;padding:14px 8px;min-width:0}
+summary{color:#b4b4bf;font-size:14px;padding:10px 0}
+input[type=range]{accent-color:#b6f67a;padding:0;background:none;border:0}
+.verdict{border:1px dashed #34343b;border-radius:18px;padding:22px 16px;text-align:center;color:#b4b4bf;margin-bottom:14px}
+.verdict>b{display:block;font-size:40px}.verdict strong{display:block;font-size:22px;color:#fff;margin-top:4px}
+.verdict.buy,.verdict.offer,.verdict.pass{border-style:solid;animation:in .25s}
+.buy{background:#14230f;border-color:#b6f67a}.buy>b{color:#b6f67a}
+.offer{background:#261f0c;border-color:#ffd166}.offer>b{color:#ffd166}
+.pass{background:#27100f;border-color:#ff8a8a}.pass>b{color:#ff8a8a}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}.page.on{animation:none}}
+button{transition:transform .15s,opacity .15s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97);opacity:.8}
+.page.on{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+body{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h2{letter-spacing:-.02em}.big{letter-spacing:-.03em}
+input:focus,select:focus{outline:2px solid #b6f67a;border-color:transparent}
+nav svg{display:block;margin:0 auto 4px}
+.tile{display:flex;gap:10px;align-items:center;padding:12px 10px}.tile>svg{flex:none;color:#b4b4bf}.tile b{font-size:19px}
+#toast{position:fixed;left:16px;right:16px;bottom:110px;background:#fff;color:#111;padding:13px;border-radius:12px;text-align:center;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.bar{height:12px;background:#25252a;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#b6f67a;transition:width .9s;animation:grow 1s ease}
+@keyframes grow{from{width:0}}
+.page.on{animation:none}.page.on .card{animation:up .45s ease backwards}.page.on .card:nth-child(2){animation-delay:.07s}.page.on .card:nth-child(3){animation-delay:.14s}.page.on .card:nth-child(4){animation-delay:.21s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.rank{width:30px;text-align:center;font-size:20px}
+.deal{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #34343b}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:9;pointer-events:none;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.chart{display:block;animation:reveal 1.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#totals>div:first-child .big{color:#b6f67a}#totals>div:last-child .big{color:#38d9ff}
+#perf .tile:nth-child(1){background:#132317}#perf .tile:nth-child(1)>svg{color:#b6f67a}
+#perf .tile:nth-child(2){background:#0f2029}#perf .tile:nth-child(2)>svg{color:#38d9ff}
+#perf .tile:nth-child(3){background:#1c1930}#perf .tile:nth-child(3)>svg{color:#a99bff}
+#perf .tile:nth-child(4){background:#2a1824}#perf .tile:nth-child(4)>svg{color:#ff6bcb}
+.bar i{background:linear-gradient(90deg,#38d9ff,#8b7bff,#ff6bcb)}
+header{color:#fff}nav button.on{color:#38d9ff;text-decoration-color:#38d9ff}
+.seg button.on{background:#8b7bff;color:#fff}
+#chart{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.seg.row{margin-top:10px}.seg.row button.on{background:#b6f67a;color:#09090a}
+.hero{background:linear-gradient(135deg,#38d9ff,#8b7bff 55%,#ff6bcb);border-radius:22px;padding:22px 16px 14px;margin-bottom:12px}
+.hero h2{font-size:25px}.hero input{background:#fff;color:#111;border:0;border-radius:30px;padding:16px 20px;box-shadow:0 8px 24px #0005}
+.chips{display:flex;gap:8px;overflow-x:auto}.chips button{flex:none;background:#0004;border:0;color:#fff;border-radius:20px;padding:9px 13px;font-size:13px}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.shop{border-radius:16px;padding:16px 14px;text-decoration:none;color:#09090a}.shop b,.shop span{display:block}.shop span{font-size:12px;margin-top:4px}
+.shop.live{background:#38d9ff}.shop.soldl{background:#b6f67a}.shop.off{opacity:.35}
+.hero{background:#111114;border:1px solid #25252a}.hero input{background:#fff;box-shadow:none}
+.chips button{background:#222228}
+.shop.live{background:#fff}.shop.soldl{background:#1d1d22;color:#fff;border:1px solid #fff}
+#totals>div:first-child .big,#totals>div:last-child .big{color:#fff}
+#perf .tile:nth-child(n){background:none}#perf .tile:nth-child(n)>svg{color:#fff}
+.bar i{background:#fff}
+nav button.on{color:#fff;text-decoration-color:#fff}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.cats button{background:#111114;border:1px solid #2a2a30;border-radius:16px;color:#fff;padding:13px 4px;font-size:13px}.cats span{display:block;font-size:28px;margin-bottom:4px}
+.checks label{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #25252a;font-size:14px}
+.checks input{width:22px;height:22px;margin:0;padding:0;accent-color:#b6f67a}.checks input:checked{transform:scale(1.1)}
+.checks label:has(:checked){color:#777;text-decoration:line-through}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -38,43 +104,60 @@ nav button.on{color:#fff;font-weight:700;text-decoration:underline #b6f67a 3px;t
 
 <section id="home" class="page on">
 <div class="card grid" id="totals"></div>
+<div class="card"><div class="row"><h2>Monthly goal</h2><button class="link" onclick="editGoal()">Edit</button></div><div class="bar"><i id="fill"></i></div><p class="muted" id="goalText"></p></div>
 <div class="card">
-<div class="row"><h2>Profit overview</h2><div class="seg" id="seg"></div></div>
+<h2>Profit overview</h2>
 <div id="chart"></div>
+<div class="seg row" id="seg"></div>
 </div>
 <div class="card"><h2>Performance</h2><div class="grid" id="perf"></div></div>
 <div class="card"><div class="row"><h2>Recent activity</h2><button class="link" onclick="show('inventory')">See all →</button></div><div id="recent"></div></div>
 </section>
 
 <section id="discover" class="page">
+<div class="hero">
+<h2>Find your next flip 🔎</h2>
+<input id="item" type="search" aria-label="Item name" placeholder="Search any item">
+</div>
+<div class="cats"><button data-q="DeWalt drill"><span>🛠</span>Tools</button><button data-q="PS5 console"><span>🎮</span>Gaming</button><button data-q="Jordan 1"><span>👟</span>Sneakers</button><button data-q="LEGO set"><span>🧱</span>Toys</button><button data-q="iPhone"><span>📱</span>Phones</button><button data-q="electric guitar"><span>🎸</span>Music</button></div>
+<div id="history"></div>
+<div class="shops">
+<a id="live" class="shop live" target="_blank" rel="noopener"><b>Live listings</b><span>For sale on eBay now</span></a>
+<a id="soldlink" class="shop soldl" target="_blank" rel="noopener"><b>Sold prices</b><span>What buyers paid</span></a>
+</div>
 <div class="card">
-<h2>Analyze a deal</h2>
-<label class="muted">Item name<input id="item" placeholder="Example: DeWalt tool set"></label>
-<button class="btn alt" onclick="ebay()">See eBay sold listings</button>
-<label class="muted">Expected resale price ($)<input id="sell" type="number" min="0"></label>
-<label class="muted">Quick-sale price ($)<input id="quick" type="number" min="0" placeholder="Optional"></label>
-<label class="muted">Extra expenses ($)<input id="expense" type="number" min="0" value="0"></label>
-<label class="muted">Minimum ROI goal (%)<input id="target" type="number" min="1" value="45"></label>
-<button class="btn" onclick="calc()">Calculate my deal</button>
-<div id="answer"></div>
-<div id="saveArea" hidden>
-<label class="muted">Your offer or purchase price ($)<input id="buy" type="number" min="0"></label>
-<button class="btn" onclick="save()">Save to inventory</button>
+<h2>Is it worth it?</h2>
+<div class="grid">
+<label class="price">Asking price<span><input id="buy" type="number" inputmode="decimal" min="0" placeholder="0"></span></label>
+<label class="price">Sells for<span><input id="sell" type="number" inputmode="decimal" min="0" placeholder="0"></span></label>
 </div>
+<details><summary>Expenses and profit goal</summary>
+<label class="muted">Gas, fees, repairs ($)<input id="expense" type="number" inputmode="decimal" min="0" value="0"></label>
+<label class="muted">ROI goal: <b id="goal">45%</b><input id="target" type="range" min="10" max="150" step="5" value="45"></label>
+</details>
 </div>
+<div id="answer" aria-live="polite"></div>
+<div class="card checks"><div class="row"><h2>Before you buy</h2><span class="muted" id="ticked">0 of 5</span></div><label><input type="checkbox">Turned it on and tested it</label><label><input type="checkbox">All parts and chargers included</label><label><input type="checkbox">Model number matches the listing</label><label><input type="checkbox">Checked sold prices</label><label><input type="checkbox">Meeting somewhere public</label></div>
 </section>
 
-<section id="inventory" class="page"><div class="card"><h2>Inventory</h2><div id="list"></div></div></section>
-<section id="insights" class="page"><div class="card"><h2>Insights</h2><div id="tips"></div></div></section>
+<section id="inventory" class="page"><div class="card"><h2>Inventory</h2><input id="find" type="search" placeholder="Search your items" aria-label="Search your items" oninput="filter()"><div id="list"></div></div></section>
+<section id="insights" class="page"><div class="card"><h2>Insights</h2><div id="tips"></div></div>
+<div class="card"><h2>🏆 Your top flips</h2><div id="board"></div></div>
+<div class="card"><h2>Backup</h2><button class="btn" onclick="backup()">Save a backup</button><label class="muted">Restore from a backup<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label></div></section>
 
 <nav>
-<button class="on" data-p="home" onclick="show('home')"><span>⌂</span>Home</button>
-<button data-p="discover" onclick="show('discover')"><span>⌕</span>Discover</button>
-<button data-p="inventory" onclick="show('inventory')"><span>▣</span>Inventory</button>
-<button data-p="insights" onclick="show('insights')"><span>▥</span>Insights</button>
+<button class="on" data-p="home" onclick="show('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+<button data-p="discover" onclick="show('discover')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 16l5 5"/></svg>Discover</button>
+<button data-p="inventory" onclick="show('inventory')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Inventory</button>
+<button data-p="insights" onclick="show('insights')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V10"/></svg>Insights</button>
 </nav>
 
+<div id="toast" role="status"></div>
 <script>
+const icon=p=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';
+const PI=['M3 17l6-6 4 4 8-8M15 7h6v6','M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.500l8 4.500 8-4.500M12 12v9','M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0','M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v5M8 21h8'];
+let timer;
+function alert(m){let t=document.getElementById('toast');t.textContent=m;t.className='on';clearTimeout(timer);timer=setTimeout(()=>t.className='',2500)}
 const $=id=>document.getElementById(id);
 let deals=[],pending=null,range='6M',confirming=null;
 try{deals=JSON.parse(localStorage.getItem('flipfinder_deals')||'[]')}catch(e){}
@@ -94,29 +177,44 @@ document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p))
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
 render();scrollTo(0,0);
 }
-function ebay(){
+function links(){
 let q=$('item').value.trim();
-if(!q)return alert('Type the item name first.');
-window.open('https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(q)+'&LH_Sold=1&LH_Complete=1','_blank');
+[['live',''],['soldlink','&LH_Sold=1&LH_Complete=1']].forEach(([id,extra])=>{
+let a=$(id);a.classList.toggle('off',!q);
+if(q)a.href='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(q)+extra;else a.removeAttribute('href');
+});
 }
+$('item').oninput=links;
+document.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{$('item').value=b.dataset.q;links()});
+let recent=[];try{recent=JSON.parse(localStorage.getItem('flipfinder_searches')||'[]')}catch(e){}
+function showHistory(){$('history').innerHTML=recent.length?'<p class="muted">Recent searches</p><div class="chips">'+recent.map((q,i)=>'<button onclick="again('+i+')">'+safe(q)+'</button>').join('')+'</div><br>':''}
+function again(i){$('item').value=recent[i];links()}
+['live','soldlink'].forEach(id=>$(id).addEventListener('click',()=>{let q=$('item').value.trim();if(!q)return;recent=[q,...recent.filter(r=>r!==q)].slice(0,6);try{localStorage.setItem('flipfinder_searches',JSON.stringify(recent))}catch(e){}showHistory()}));
+const boxes=[...document.querySelectorAll('.checks input')];
+function tick(){$('ticked').textContent=boxes.filter(b=>b.checked).length+' of '+boxes.length}
+boxes.forEach(b=>b.onchange=tick);
+showHistory();
+links();
 function calc(){
-let sell=+$('sell').value,quick=+$('quick').value||sell,expense=+$('expense').value||0,target=+$('target').value||45;
-if(sell<=0||quick<=0||expense<0||target<=0)return alert('Enter valid prices first.');
-let max=p=>money(Math.max(0,Math.floor((p/(1+target/100)-expense)*100)/100));
-pending={name:$('item').value.trim()||'Unnamed item',sell,quick,expense,target};
-$('answer').innerHTML='<div class="tile">Pay no more than<b class="lime">'+max(sell)+'</b><p class="muted">Quick-sale maximum: '+max(quick)+'</p></div><br>';
-$('saveArea').hidden=false;
+let sell=+$('sell').value,ask=+$('buy').value,expense=Math.max(0,+$('expense').value||0),target=+$('target').value;
+$('goal').textContent=target+'%';pending=null;
+if(sell<=0||!$('buy').value||ask<0){$('answer').innerHTML='<div class="verdict">Enter both prices to see your verdict</div>';return}
+let max=Math.max(0,Math.floor(sell/(1+target/100)-expense)),profit=sell-ask-expense;
+let [cls,word,tip]=ask<=max?['buy','Buy it','Meets your '+target+'% goal']:profit>0&&max>0?['offer','Offer '+money(max),'The asking price is too high for your goal']:['pass','Pass','Not enough room for profit'];
+let price=cls==='offer'?max:ask;
+pending={name:'',sell,quick:sell,expense,target,buy:price};
+$('answer').innerHTML='<div class="verdict '+cls+'"><b>'+word+'</b><p>'+tip+'</p><div class="grid"><div>Profit at asking<strong>'+money(profit)+'</strong></div><div>Most to pay<strong>'+money(max)+'</strong></div></div></div><button class="btn" onclick="save()">Save at '+money(price)+'</button>';
 }
-function reset(){pending=null;$('answer').innerHTML='';$('saveArea').hidden=true}
-['item','sell','quick','expense','target'].forEach(i=>$(i).oninput=reset);
+['sell','buy','expense','target'].forEach(i=>$(i).oninput=calc);
 function save(){
-let buy=+$('buy').value;
-if(!pending||!$('buy').value||buy<0)return alert('Enter the price you would pay.');
-deals.unshift({...pending,buy,profit:pending.sell-buy-pending.expense,status:'Interested',date:new Date().toLocaleDateString('en-US'),updated:Date.now()});
-store();reset();
-['item','sell','quick','buy'].forEach(i=>$(i).value='');$('expense').value=0;
+if(!pending)return;
+deals.unshift({...pending,name:$('item').value.trim()||'Unnamed item',profit:pending.sell-pending.buy-pending.expense,status:'Interested',date:new Date().toLocaleDateString('en-US'),updated:Date.now()});
+store();alert('Saved to inventory');
+['item','sell','buy'].forEach(i=>$(i).value='');$('expense').value=0;calc();links();boxes.forEach(b=>b.checked=false);tick();
 show('inventory');
 }
+function setBuy(i,v){let d=deals[i];if(v!==''&&+v>=0){d.buy=+v;d.profit=d.sell-d.buy-d.expense}store();render()}
+calc();
 function setStatus(i,v){
 let d=deals[i];d.status=v;d.updated=Date.now();
 if((v==='Purchased'||v==='Listed')&&!d.boughtAt)d.boughtAt=Date.now();
@@ -142,35 +240,92 @@ if(!before)return '<span class="muted">This month vs last: —</span>';
 let p=(now-before)/Math.abs(before)*100;
 return '<span class="muted"><span class="'+(p<0?'bad':'lime')+'">'+(p<0?'▼ ':'▲ +')+p.toFixed(1)+'%</span> vs last month</span>';
 }
+let pts=[],quote='';
 function chart(sales){
-let now=month(Date.now()),first=sales.length?Math.min(...sales.map(d=>month(when(d)))):now;
-let n=range==='6M'?6:range==='1Y'?12:Math.max(2,now-first+1);
-let m=[...Array(n)].map((_,i)=>now-n+1+i);
-let v=m.map(k=>sales.filter(d=>month(when(d))===k).reduce((a,d)=>a+gain(d),0));
-let hi=Math.max(100,...v),lo=Math.min(0,...v),x=i=>52+i*275/(n-1),y=a=>15+(hi-a)/(hi-lo)*130;
-let pts=v.map((a,i)=>x(i)+','+y(a)).join(' ');
-let g=[lo,(lo+hi)/2,hi].map(a=>'<path d="M52 '+y(a)+'H327" stroke="#2a2a30"/><text x="0" y="'+(y(a)+4)+'">'+money(Math.round(a))+'</text>').join('');
-let dots=v.map((a,i)=>'<circle cx="'+x(i)+'" cy="'+y(a)+'" r="3.5" fill="#b6f67a"/>'+(i%Math.ceil(n/6)?'':'<text text-anchor="middle" x="'+x(i)+'" y="170">'+new Date(Math.floor(m[i]/12),m[i]%12).toLocaleString('en-US',{month:'short'})+'</text>')).join('');
-return '<svg viewBox="0 0 340 175" width="100%">'+g+'<polygon points="52,'+y(lo)+' '+pts+' 327,'+y(lo)+'" fill="#b6f67a" opacity=".1"/><polyline points="'+pts+'" fill="none" stroke="#b6f67a" stroke-width="2"/>'+dots+'</svg>';
+let end=new Date().setHours(23,59,59,999),all=[...sales].sort((a,b)=>when(a)-when(b));
+let span={'1W':7,'1M':30,'6M':182,'1Y':365}[range],start=span?end-span*864e5:(all.length?when(all[0])-864e5:end-30*864e5);
+let base=all.filter(d=>when(d)<start).reduce((a,d)=>a+gain(d),0),total=base;
+let raw=[[start,base]];
+all.filter(d=>when(d)>=start).forEach(d=>{total+=gain(d);raw.push([Math.min(when(d),end),total])});
+raw.push([end,total]);
+let vals=raw.map(r=>r[1]),hi=Math.max(...vals),lo=Math.min(...vals);if(hi===lo){hi+=1;lo-=1}
+pts=raw.map(r=>({x:4+(r[0]-start)/(end-start)*330,y:10+(hi-r[1])/(hi-lo)*140,t:r[0],v:r[1]}));
+let line=pts.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)).join(''),last=pts[pts.length-1],diff=total-base;
+quote='<b class="big">'+money(total)+'</b><span class="'+(diff<0?'bad':'lime')+'">'+(diff<0?'▼ ':'▲ +')+money(diff)+'</span> <span class="muted">'+(span?'past '+range:'all time')+'</span>';
+let glow=[[9,.08],[5,.18],[2,1]].map(w=>'<path d="'+line+'" fill="none" stroke="#b6f67a" stroke-width="'+w[0]+'" stroke-opacity="'+w[1]+'" stroke-linejoin="round" stroke-linecap="round"/>').join('');
+return '<div id="quote">'+quote+'</div><svg class="chart" viewBox="0 0 340 160" width="100%"><defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6f67a" stop-opacity=".3"/><stop offset="1" stop-color="#b6f67a" stop-opacity="0"/></linearGradient></defs><path d="M4 '+pts[0].y+'H334" stroke="#55555f" stroke-dasharray="2 5"/><path d="'+line+'L334 160L4 160Z" fill="url(#shade)"/>'+glow+'<circle class="pulse" cx="'+last.x+'" cy="'+last.y+'" r="4" fill="#b6f67a"/><line id="cross" y1="0" y2="160" stroke="#888" opacity="0"/><circle id="dot" r="5" fill="#fff" opacity="0"/></svg>';
 }
+function scrub(e){
+let svg=$('chart').querySelector('svg'),r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*340;
+let q=pts.reduce((a,b)=>b.x<=x?b:a,pts[0]);
+$('cross').setAttribute('x1',q.x);$('cross').setAttribute('x2',q.x);$('cross').setAttribute('opacity',1);
+$('dot').setAttribute('cx',q.x);$('dot').setAttribute('cy',q.y);$('dot').setAttribute('opacity',1);
+$('quote').innerHTML='<b class="big">'+money(q.v)+'</b><span class="muted">'+new Date(q.t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'</span>';
+}
+function unscrub(){$('quote').innerHTML=quote;$('cross').setAttribute('opacity',0);$('dot').setAttribute('opacity',0)}
 function render(){
 let sales=deals.filter(done),now=month(Date.now());
 let inM=k=>sales.filter(d=>month(when(d))===k),sum=a=>a.reduce((t,d)=>t+gain(d),0);
 $('totals').innerHTML='<div>Total profit<span class="big">'+money(sum(sales))+'</span>'+change(sum(inM(now)),sum(inM(now-1)))+'</div><div>Total sales<span class="big">'+sales.length+'</span>'+change(inM(now).length,inM(now-1).length)+'</div>';
-$('seg').innerHTML=['6M','1Y','All'].map(r=>'<button class="'+(r===range?'on':'')+'" onclick="range=\''+r+'\';render()">'+r+'</button>').join('');
-$('chart').innerHTML=chart(sales);
+$('seg').innerHTML=['1W','1M','6M','1Y','All'].map(r=>'<button class="'+(r===range?'on':'')+'" onclick="range=\''+r+'\';render()">'+r+'</button>').join('');
+let h=chart(sales),c=$('chart');if(c.h!==h){c.h=h;c.innerHTML=h}
 let roi=avg(sales.filter(d=>d.buy+d.expense>0).map(d=>gain(d)/(d.buy+d.expense)*100)),ap=avg(sales.map(gain));
 let days=avg(sales.filter(d=>d.boughtAt&&d.soldAt).map(d=>(d.soldAt-d.boughtAt)/864e5));
 let owned=deals.filter(d=>d.status!=='Interested').length,sold=deals.filter(d=>d.status==='Sold').length;
-$('perf').innerHTML=[[roi===null?'—':roi.toFixed(0)+'%','Average ROI'],[ap===null?'—':money(Math.round(ap)),'Average profit'],[days===null?'—':days.toFixed(1)+' days','Avg. sell time'],[owned?(sold/owned*100).toFixed(0)+'%':'—','Sell success rate']].map(t=>'<div class="tile"><b>'+t[0]+'</b><span class="muted">'+t[1]+'</span></div>').join('');
+$('perf').innerHTML=[[roi===null?'—':roi.toFixed(0)+'%','Average ROI'],[ap===null?'—':money(Math.round(ap)),'Average profit'],[days===null?'—':days.toFixed(1)+' days','Avg. sell time'],[owned?(sold/owned*100).toFixed(0)+'%':'—','Sell success rate']].map((t,i)=>'<div class="tile">'+icon(PI[i])+'<div><b>'+t[0]+'</b><span class="muted">'+t[1]+'</span></div></div>').join('');
 let empty='<p class="muted">No flips yet. Tap Discover to add one.</p>';
 $('recent').innerHTML=[...deals].sort((a,b)=>touched(b)-touched(a)).slice(0,3).map(row).join('')||empty;
-$('list').innerHTML=deals.map((d,i)=>row(d)+'<p class="muted">Paid/offer '+money(d.buy)+' · Expected '+money(d.sell)+'</p><select aria-label="Status" onchange="setStatus('+i+',this.value)">'+['Interested','Purchased','Listed','Sold'].map(s=>'<option'+(s===d.status?' selected':'')+'>'+s+'</option>').join('')+'</select>'+(d.status==='Sold'?'<label class="muted">Actual sale price ($)<input type="number" min="0" value="'+(done(d)?d.sold:'')+'" onchange="setSold('+i+',this.value)"></label>':'')+'<label class="muted">Photo<input type="file" accept="image/*" onchange="photo('+i+',this.files[0])"></label><button class="btn alt bad" onclick="del('+i+')">'+(confirming===i?'Tap again to delete':'Delete')+'</button>').join('')||empty;
+$('list').innerHTML=deals.map((d,i)=>'<div class="deal">'+row(d)+nextBtn(d,i)+'<p class="muted">Expected resale '+money(d.sell)+'</p><label class="muted">Paid or offer ($)<input type="number" min="0" value="'+d.buy+'" onchange="setBuy('+i+',this.value)"></label><select aria-label="Status" onchange="setStatus('+i+',this.value)">'+['Interested','Purchased','Listed','Sold'].map(s=>'<option'+(s===d.status?' selected':'')+'>'+s+'</option>').join('')+'</select>'+(d.status==='Sold'?'<label class="muted">Actual sale price ($)<input type="number" min="0" value="'+(done(d)?d.sold:'')+'" onchange="setSold('+i+',this.value)"></label>':'')+'<label class="muted">Photo<input type="file" accept="image/*" onchange="photo('+i+',this.files[0])"></label><button class="btn alt bad" onclick="del('+i+')">'+(confirming===i?'Tap again to delete':'Delete')+'</button></div>').join('')||empty;
 let best=[...sales].sort((a,b)=>gain(b)-gain(a))[0];
 let tied=deals.filter(d=>d.status==='Purchased'||d.status==='Listed').reduce((a,d)=>a+d.buy+d.expense,0);
 $('tips').innerHTML='<p>Money tied up in unsold items: <b>'+money(tied)+'</b></p><p>Best flip: <b>'+(best?safe(best.name)+' ('+money(gain(best))+')':'none sold yet')+'</b></p>';
 }
+const STEPS=['Interested','Purchased','Listed','Sold'];
+function nextBtn(d,i){let n=STEPS[STEPS.indexOf(d.status)+1];return n?'<button class="btn" onclick="setStatus('+i+',\''+n+'\')">Mark as '+n.toLowerCase()+'</button>':''}
+function filter(){let q=$('find').value.toLowerCase();document.querySelectorAll('.deal').forEach((e,i)=>e.hidden=!deals[i].name.toLowerCase().includes(q))}
+let target=500;try{target=+localStorage.getItem('flipfinder_goal')||500}catch(e){}
+function editGoal(){let v=+prompt('Monthly profit goal ($)',target);if(v>0){target=v;try{localStorage.setItem('flipfinder_goal',v)}catch(e){}render()}}
+const baseRender=render;
+render=function(){
+baseRender();
+let now=month(Date.now()),sales=deals.filter(done),got=sales.filter(d=>month(when(d))===now).reduce((a,d)=>a+gain(d),0);
+$('fill').style.width=Math.max(0,Math.min(100,got/target*100))+'%';
+$('goalText').textContent=got>=target?'Goal reached: '+money(got)+' 🎉':money(got)+' of '+money(target)+' · '+money(target-got)+' to go';
+$('board').innerHTML=[...sales].sort((a,b)=>gain(b)-gain(a)).slice(0,5).map((d,i)=>'<div class="act"><span class="rank">'+(['🥇','🥈','🥉'][i]||i+1)+'</span><div>'+safe(d.name)+'</div><b class="lime">'+money(gain(d))+'</b></div>').join('')||'<p class="muted">Sell an item to get on the board.</p>';
+filter();
+};
+function party(){for(let i=0;i<40;i++){let c=document.createElement('i');c.className='confetti';c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#b6f67a','#ffd166','#6ad4ff','#ff8ab3'][i%4]+';animation-delay:'+Math.random()*.4+'s';document.body.append(c);setTimeout(()=>c.remove(),2200)}}
+const baseSold=setSold;
+setSold=function(i,v){baseSold(i,v);if(done(deals[i])&&gain(deals[i])>0)party()};
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(deals)],{type:'application/json'}));a.download='flipfinder-backup.json';a.click()}
+function restore(file){
+if(!file)return;
+file.text().then(t=>{
+let list=JSON.parse(t).map(d=>{let o={name:String(d.name),status:STEPS.includes(d.status)?d.status:'Interested',date:String(d.date||'')};
+['buy','sell','quick','expense','target','profit','sold','updated','boughtAt','soldAt'].forEach(k=>{if(Number.isFinite(d[k]))o[k]=d[k]});
+['buy','sell','expense','profit'].forEach(k=>o[k]=o[k]||0);
+if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.photo))o.photo=d.photo;
+return o});
+if(confirm('Replace your current list with '+list.length+' items from this backup?')){deals=list;store();render();alert('Backup restored')}
+}).catch(()=>alert('That file is not a FlipFinder backup.'));
+}
+$('chart').onpointerdown=$('chart').onpointermove=scrub;
+$('chart').onpointerleave=$('chart').onpointerup=$('chart').onpointercancel=unscrub;
 render();
+function countUp(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.querySelectorAll('#totals .big').forEach(e=>{
+let t=e.textContent,n=parseFloat(t.replace(/[$,]/g,'')),start;
+if(!n)return;
+let step=now=>{start=start||now;let k=Math.min(1,(now-start)/800);
+e.textContent=k===1?t:(t.includes('$')?money(Math.round(n*k)):Math.round(n*k));
+if(k<1)requestAnimationFrame(step)};
+requestAnimationFrame(step);
+});
+}
+document.querySelector('[data-p=home]').addEventListener('click',countUp);
+countUp();
+document.addEventListener('touchstart',()=>{},{passive:true});
 </script>
 </body>
 </html>
