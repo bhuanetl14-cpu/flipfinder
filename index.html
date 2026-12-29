@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipFinder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f5f5f5;font-family:Arial,sans-serif;padding:22px 18px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 28px}
+h1{font-size:25px;margin:0}
+.logo{color:#8bdbad;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191a1f;display:flex;justify-content:space-around;padding:15px 5px;border-top:1px solid #303139}
+nav button{background:none;color:#999;border:0;font-size:13px}
+nav button.active{color:#8bdbad}
+.page{display:none}.page.active{display:block}
+.card{background:#1b1c22;border:1px solid #303139;border-radius:17px;padding:18px;margin-bottom:15px}
+.muted{color:#999;font-size:13px}
+.big{font-size:30px;font-weight:bold;margin-top:8px}
+.green{color:#8bdbad}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h2{font-size:19px;margin:25px 0 14px}
+input,select{width:100%;background:#25262d;color:white;border:1px solid #3b3c44;padding:14px;border-radius:10px;margin:7px 0 15px;font-size:16px}
+label{font-size:13px;color:#aaa}
+.primary{width:100%;background:#8bdbad;color:#101114;border:0;padding:15px;border-radius:11px;font-weight:bold;font-size:15px}
+.result{background:#202b25;border:1px solid #365b43;border-radius:13px;padding:15px;margin:15px 0}
+.item{border-bottom:1px solid #333;padding:13px 0}
+.item:last-child{border:0}
+.smallbtn{background:#303139;color:white;border:0;padding:9px;border-radius:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1><span class="logo">✦</span> FlipFinder</h1>
+<span class="muted">MY WORKSPACE</span>
+</header>
+
+<section id="home" class="page active">
+<div class="grid">
+<div class="card"><div class="muted">Total profit</div><div class="big green" id="profit">$0</div></div>
+<div class="card"><div class="muted">Items tracked</div><div class="big" id="count">0</div></div>
+</div>
+<div class="card">
+<div class="muted">Your flipping workspace</div>
+<h2 style="margin:10px 0">Find good deals. Make smart flips.</h2>
+<p class="muted">Analyze deals and keep track of every item.</p>
+<button class="primary" onclick="showPage('analyze')">＋ Analyze a deal</button>
+</div>
+<h2>Recent flips</h2>
+<div class="card" id="recent"><p class="muted">Your flips will appear here.</p></div>
+</section>
+
+<section id="analyze" class="page">
+<h2>Deal analyzer</h2>
+<div class="card">
+<label>Item name</label>
+<input id="item" placeholder="Example: DeWalt tool set">
+<label>Purchase price ($)</label>
+<input id="buy" type="number" min="0" step="0.01" placeholder="0">
+<label>Expected resale price ($)</label>
+<input id="sell" type="number" min="0" step="0.01" placeholder="0">
+<label>Extra expenses ($)</label>
+<input id="expense" type="number" min="0" step="0.01" placeholder="0">
+<button class="primary" onclick="calculate()">Calculate deal</button>
+<div id="answer"></div>
+<button class="primary" id="save" style="display:none;margin-top:12px" onclick="saveDeal()">Save to flip log</button>
+</div>
+</section>
+
+<section id="log" class="page">
+<h2>Your flip log</h2>
+<div class="card" id="logs"><p class="muted">No flips saved yet.</p></div>
+</section>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+<button onclick="showPage('analyze',this)">＋<br>Analyze</button>
+<button onclick="showPage('log',this)">▤<br>Flip log</button>
+</nav>
+
+<script>
+let deals=JSON.parse(localStorage.getItem('flipfinder_deals')||'[]');
+let pending=null;
+function money(n){return '$'+Number(n).toFixed(2)}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+refresh();
+}
+function calculate(){
+let name=document.getElementById('item').value.trim()||'Unnamed item';
+let buy=Number(document.getElementById('buy').value);
+let sell=Number(document.getElementById('sell').value);
+let expense=Number(document.getElementById('expense').value);
+let cost=buy+expense;
+if(buy<0||sell<0||expense<0||cost<=0||sell<=0){alert('Enter valid prices first.');return}
+let profit=sell-cost;
+let roi=profit/cost*100;
+pending={name,buy,sell,expense,profit,roi,status:'Interested',date:new Date().toLocaleDateString()};
+document.getElementById('answer').innerHTML=
+'<div class="result"><div class="muted">Estimated profit</div><div class="big '+(profit>=0?'green':'')+'">'+money(profit)+'</div><p>ROI: <b>'+roi.toFixed(1)+'%</b></p><p class="muted">Total cost: '+money(cost)+'</p></div>';
+document.getElementById('save').style.display='block';
+}
+function saveDeal(){
+if(!pending)return;
+deals.unshift(pending);
+localStorage.setItem('flipfinder_deals',JSON.stringify(deals));
+pending=null;
+document.getElementById('answer').innerHTML='';
+document.getElementById('save').style.display='none';
+['item','buy','sell','expense'].forEach(id=>document.getElementById(id).value='');
+showPage('log');
+}
+function changeStatus(i,value){
+deals[i].status=value;
+localStorage.setItem('flipfinder_deals',JSON.stringify(deals));
+refresh();
+}
+function refresh(){
+let sold=deals.filter(d=>d.status==='Sold').reduce((a,d)=>a+d.profit,0);
+document.getElementById('profit').textContent=money(sold);
+document.getElementById('count').textContent=deals.length;
+let html=deals.slice(0,3).map(d=>'<div class="item"><b>'+escapeText(d.name)+'</b><div class="muted">'+d.status+' · '+money(d.profit)+' estimated</div></div>').join('');
+document.getElementById('recent').innerHTML=html||'<p class="muted">Your flips will appear here.</p>';
+document.getElementById('logs').innerHTML=deals.map((d,i)=>'<div class="item"><b>'+escapeText(d.name)+'</b><p class="muted">Buy '+money(d.buy)+' · Sell '+money(d.sell)+'</p><p class="green">'+money(d.profit)+' · '+d.roi.toFixed(1)+'% ROI</p><label>Status</label><select onchange="changeStatus('+i+',this.value)">'+['Interested','Purchased','Listed','Sold'].map(s=>'<option '+(s===d.status?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'<p class="muted">No flips saved yet.</p>';
+}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refresh();
+</script>
+</body>
+</html>
